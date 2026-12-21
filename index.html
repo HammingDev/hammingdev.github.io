@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>海明Dev · HammingDev</title>
+  <meta name="description" content="海明Dev（HammingDev）独立开发者主页。作品包括 My Day 倒数日、Life Widget、You Can、LaxtTime。" />
+  <meta property="og:title" content="海明Dev · HammingDev" />
+  <meta property="og:description" content="独立 iOS 开发者，专注时间感知、小组件与日常记录工具。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hammingdev.com" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f5f5f7;
+      --bg-hover: #f2f2f5;
+      --ink: #111111;
+      --ink-secondary: #6e6e73;
+      --ink-tertiary: #8e8e93;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.16);
+      --btn-bg: #111111;
+      --btn-ink: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0c0d;
+        --bg-subtle: #18181b;
+        --bg-hover: #1d1d21;
+        --ink: #f5f5f7;
+        --ink-secondary: #a1a1a6;
+        --ink-tertiary: #6e6e73;
+        --border: rgba(255, 255, 255, 0.1);
+        --border-strong: rgba(255, 255, 255, 0.2);
+        --btn-bg: #f5f5f7;
+        --btn-ink: #0c0c0d;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 56px 24px 64px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 52px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .lang-toggle {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .lang-toggle:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 56px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      max-width: 520px;
+      margin-bottom: 26px;
+    }
+
+    /* Social links */
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .social-link:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .social-link.primary {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border-color: transparent;
+    }
+
+    .social-link.primary:hover {
+      opacity: 0.9;
+      background: var(--btn-bg);
+      border-color: transparent;
+    }
+
+    .social-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Apps section */
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+
+    .app-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .app-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 10px;
+      margin: 0 -10px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      border-radius: 12px;
+      transition: background-color 0.16s ease;
+    }
+
+    .app-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .app-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .app-name {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .app-desc {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .app-arrow {
+      color: var(--ink-tertiary);
+      flex-shrink: 0;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    .app-row:hover .app-arrow {
+      color: var(--ink);
+      transform: translate(2px, -2px);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 13px;
+      color: var(--ink-tertiary);
+    }
+
+    footer a {
+      color: var(--ink-tertiary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 36px 20px 48px;
+      }
+
+      .topbar {
+        margin-bottom: 40px;
+      }
+
+      .hero {
+        margin-bottom: 44px;
+      }
+
+      .app-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span data-i18n="brand">海明Dev</span>
+      </a>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
+    </header>
+
+    <section class="hero">
+      <h1 data-i18n="headline">做简单、耐看、每天都会打开的 iOS 小工具。</h1>
+      <p data-i18n="bio">独立开发者，专注时间感知、桌面小组件与日常记录。在这里记录开发进度、产品更新与日常思考。</p>
+
+      <div class="socials">
+        <a class="social-link primary" href="https://x.com/10xmylife" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>X (@10xmylife)</span>
+        </a>
+
+        <a class="social-link" href="https://www.xiaohongshu.com/user/profile/5f9128be00000000010091e7" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="4"/>
+            <path d="M8 9.5h8M8 14.5h5"/>
+          </svg>
+          <span data-i18n="xhs">小红书</span>
+        </a>
+
+        <a class="social-link" href="https://github.com/HammingDev" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="apps-heading">
+      <h2 class="section-title" id="apps-heading" data-i18n="appsHeading">作品</h2>
+      <div class="app-list">
+        <a class="app-row" href="https://apps.apple.com/app/id6749352313" target="_blank" rel="noopener noreferrer">
+          <img class="app-icon" src="./assets/myday.jpg" alt="My Day 倒数日" width="52" height="52" />
+          <div class="app-info">
+            <div class="app-name" data-i18n="mydayName">My Day 倒数日</div>
+            <div class="app-desc" data-i18n="mydayDesc">照片小组件、翻页时钟与撕页台历，支持农历、正计时与一句话创建。</div>
+          </div>
+          <svg class="app-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8"/>
+          </svg>
+        </a>
+
+        <a class="app-row" href="https://apps.apple.com/app/id6740762008" target="_blank" rel="noopener noreferrer">
+          <img class="app-icon" src="./assets/lifewidget.jpg" alt="Life Widget" width="52" height="52" />
+          <div class="app-info">
+            <div class="app-name">Life Widget</div>
+            <div class="app-desc" data-i18n="lifeDesc">把日、月、年与人生进度放上桌面，建立清晰的时间感知。</div>
+          </div>
+          <svg class="app-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8"/>
+          </svg>
+        </a>
+
+        <a class="app-row" href="https://apps.apple.com/app/id6737103484" target="_blank" rel="noopener noreferrer">
+          <img class="app-icon" src="./assets/youcan.jpg" alt="You Can" width="52" height="52" />
+          <div class="app-info">
+            <div class="app-name">You Can</div>
+            <div class="app-desc" data-i18n="youcanDesc">每日肯定语、愿景板与桌面小组件，给每一天稳定的正向提醒。</div>
+          </div>
+          <svg class="app-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8"/>
+          </svg>
+        </a>
+
+        <a class="app-row" href="https://apps.apple.com/app/id6504433140" target="_blank" rel="noopener noreferrer">
+          <img class="app-icon" src="./assets/laxttime.jpg" alt="LaxtTime" width="52" height="52" />
+          <div class="app-info">
+            <div class="app-name">LaxtTime</div>
+            <div class="app-desc" data-i18n="laxtDesc">记录上一次做某件事的时间，配合循环提醒轻松打理日常琐事。</div>
+          </div>
+          <svg class="app-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span data-i18n="copyright">© 2026 杭州海明灵感科技有限公司</span>
+      <span>hammingdev.com</span>
+    </footer>
+  </main>
+
+  <script>
+    const copy = {
+      zh: {
+        title: "海明Dev · HammingDev",
+        brand: "海明Dev",
+        toggle: "EN",
+        headline: "做简单、耐看、每天都会打开的 iOS 小工具。",
+        bio: "独立开发者，专注时间感知、桌面小组件与日常记录。在这里记录开发进度、产品更新与日常思考。",
+        xhs: "小红书",
+        appsHeading: "作品",
+        mydayName: "My Day 倒数日",
+        mydayDesc: "照片小组件、翻页时钟与撕页台历，支持农历、正计时与一句话创建。",
+        lifeDesc: "把日、月、年与人生进度放上桌面，建立清晰的时间感知。",
+        youcanDesc: "每日肯定语、愿景板与桌面小组件，给每一天稳定的正向提醒。",
+        laxtDesc: "记录上一次做某件事的时间，配合循环提醒轻松打理日常琐事。",
+        copyright: "© 2026 杭州海明灵感科技有限公司"
+      },
+      en: {
+        title: "HammingDev",
+        brand: "HammingDev",
+        toggle: "中文",
+        headline: "Simple, clean iOS tools you open every day.",
+        bio: "Independent iOS developer focused on time awareness, home screen widgets, and everyday trackers.",
+        xhs: "Xiaohongshu",
+        appsHeading: "Apps",
+        mydayName: "My Day",
+        mydayDesc: "Photo countdowns, split-flap flip clock, tear-off calendar, lunar dates, and quick voice entry.",
+        lifeDesc: "Day, month, year, and life progress widgets for clear time awareness.",
+        youcanDesc: "Daily affirmations, vision board, and gentle home screen reminders.",
+        laxtDesc: "Track the last time you did anything with calm recurring reminders.",
+        copyright: "© 2026 HammingDev"
+      }
+    };
+
+    let lang = (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
+    const toggleBtn = document.getElementById("langToggle");
+
+    function renderLang(next) {
+      lang = next;
+      const dict = copy[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.title = dict.title;
+      toggleBtn.textContent = dict.toggle;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    toggleBtn.addEventListener("click", () => renderLang(lang === "zh" ? "en" : "zh"));
+    renderLang(lang);
+  </script>
+</body>
+</html>
